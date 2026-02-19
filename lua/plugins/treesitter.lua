@@ -4,7 +4,7 @@ return {
   build = ':TSUpdate',
   config = function()
   require'nvim-treesitter'.setup {
-    require'nvim-treesitter'.install { "lua", "java", "javascript", "c" },
+    auto_install = true,
     highlight = { enable = true },
     indent = { enable = true }
   }
