@@ -1,42 +1,35 @@
-return {
-  {
-  'nvim-telescope/telescope.nvim', version = '*', dependencies = { 'nvim-lua/plenary.nvim' },
-  config = function() 
-    local builtin = require("telescope.builtin")
-    vim.keymap.set('n','<C-f>', builtin.find_files, {})
-    vim.keymap.set('n','<leader>lg', builtin.live_grep, {})
-  end
-  },
-  {
-    'nvim-telescope/telescope-ui-select.nvim',
-    -- This is your opts table
-    config = function()
-      require("telescope").setup {
-        extensions = {
-          ["ui-select"] = {
-            require("telescope.themes").get_dropdown {
-              -- even more opts
-            }
+--
+-- telescope.lua
+-- =============================
+-- Fuzzy finder (like Cmd+P / Ctrl+P in VS Code): search files, text across
+-- the project, etc. `ui-select` replaces nvim's boring dropdown menus
+-- with a Telescope window (e.g. for LSP code actions).
+-- =============================
 
-            -- pseudo code / specification for writing custom displays, like the one
-            -- for "codeactions"
-            -- specific_opts = {
-            --   [kind] = {
-            --     make_indexed = function(items) -> indexed_items, width,
-            --     make_displayer = function(widths) -> displayer
-            --     make_display = function(displayer) -> function(e)
-            --     make_ordinal = function(e) -> string
-            --   },
-            --   -- for example to disable the custom builtin "codeactions" display
-            --      do the following
-            --   codeactions = false,
-            -- }
-          }
-        }
-      }
-      -- To get ui-select loaded and working with telescope, you need to call
-      -- load_extension, somewhere after setup function:
-      require("telescope").load_extension("ui-select")
-    end
-  }
+return {
+	-- The fuzzy finder itself.
+	{
+		"nvim-telescope/telescope.nvim",
+		dependencies = { "nvim-lua/plenary.nvim" },
+		keys = {
+			{ "<C-p>",     "<cmd>Telescope find_files<CR>",    desc = "Find files" },
+			{ "<leader>ff", "<cmd>Telescope git_files<CR>",    desc = "Find git files" },
+			{ "<leader>fg", "<cmd>Telescope live_grep<CR>",    desc = "Search text in project" },
+			{ "<leader>fb", "<cmd>Telescope buffers<CR>",      desc = "List open buffers" },
+		},
+	},
+	-- Nicer dropdown selection windows (replaces plain : prompt lists).
+	{
+		"nvim-telescope/telescope-ui-select.nvim",
+		config = function()
+			require("telescope").setup({
+				extensions = {
+					["ui-select"] = {
+						require("telescope.themes").get_dropdown({}),
+					},
+				},
+			})
+			require("telescope").load_extension("ui-select")
+		end,
+	},
 }

@@ -1,0 +1,8 @@
+# nvim config repo — .gitignore
+# Never commit machine-local caches, compiled deps, or editor junk.
+*.swp
+*.swo
+.backup/
+# Plugin/bundle dirs if ever installed into the config
+spell/
+tags
