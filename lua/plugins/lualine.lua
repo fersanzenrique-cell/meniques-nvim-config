@@ -2,9 +2,9 @@
 -- lualine.lua
 -- =============================
 -- The status line at the bottom of the screen (filename, git branch,
--- filetype, cursor position, ...). We hand it the catppuccin theme so it
--- matches the color scheme (previously it was hardcoded to "dracula",
--- which clashed with the rest).
+-- filetype, cursor position, ...). We let lualine pick the active theme
+-- ("auto") so it matches the color scheme (gruvbox) even after switching
+-- between light and dark with :ThemeLight / :ThemeDark.
 -- =============================
 
 return {

@@ -40,7 +40,7 @@ require("lazy").setup({
 	spec = {
 		{ import = "plugins" },
 	},
-	install = { colorscheme = { "catppuccin" } },
+	install = { colorscheme = { "gruvbox" } },
 	checker = { enabled = false }, -- update manually via :Lazy update
 	change_detection = { notify = false },
 })

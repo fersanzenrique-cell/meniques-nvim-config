@@ -11,7 +11,6 @@
 --   google-java-format  -> Java
 --   clang-format        -> C / C++
 --   ktlint              -> Kotlin
---   csharpier           -> C#       (standalone dotnet tool, see setup notes)
 --   stylua              -> Lua
 --   shfmt               -> shell scripts
 -- =============================
@@ -26,18 +25,6 @@ return {
 			local conform = require("conform")
 
 			conform.setup({
-				formatters = {
-					-- csharpier 0.30 changed its CLI: there is no "format"
-					-- subcommand, and when given no path it reads the buffer
-					-- from stdin and only writes the result to stdout with
-					-- --write-stdout. conform's built-in definition still
-					-- targets the old CLI, so we override it here.
-					csharpier = {
-						command = "csharpier",
-						args = { "--no-cache", "--write-stdout" },
-						stdin = true,
-					},
-				},
 				formatters_by_ft = {
 					-- Language -> the formatter(s) to run. Order matters.
 					lua        = { "stylua" },
@@ -53,7 +40,6 @@ return {
 					c          = { "clang-format" },
 					cpp        = { "clang-format" },
 					kotlin     = { "ktlint" },
-					cs         = { "csharpier" },
 					bash       = { "shfmt" },
 					sh         = { "shfmt" },
 				},

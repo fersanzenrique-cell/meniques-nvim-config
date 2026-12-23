@@ -25,8 +25,11 @@ vim.opt.number       = true
 vim.opt.relativenumber = true
 
 -- --- Looks -------------------------------------------------------------
+-- guifont: fuente para Neovim GUI (Neovide, nvim-qt...). En terminal
+-- manda la fuente de la terminal, así que esto solo afecta a la GUI.
+vim.o.guifont = "Courier New:h14"
 -- cursorline  : highlight the line the cursor is on.
--- termguicolors: full 24-bit color (required for Catppuccin).
+-- termguicolors: full 24-bit color (required for gruvbox).
 vim.opt.cursorline   = true
 vim.opt.termguicolors = true
 
@@ -53,3 +56,12 @@ vim.opt.wildmode      = "longest:full,full"
 -- Swap/backup noise: keep it out of the project directory.
 vim.opt.swapfile      = false
 vim.opt.backup        = false
+
+-- --- Portapapeles ------------------------------------------------------
+-- Usa el portapapeles del sistema (+ y *) como registro por defecto.
+vim.opt.clipboard = "unnamedplus"
+
+-- Ctrl+Shift+C copia la seleccion (modo visual) al portapapeles del sistema.
+-- Neovim activa el protocolo CSI u al arrancar, asi que la terminal le envia
+-- Ctrl+Shift+C distinto de Ctrl+C; el mapeo solo existe en modo visual.
+vim.keymap.set("v", "<C-S-c>", '"+y', { desc = "Copiar seleccion al portapapeles" })

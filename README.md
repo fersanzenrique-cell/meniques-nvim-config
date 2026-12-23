@@ -14,7 +14,7 @@ Esta carpeta **es** tu configuración de Neovim: Neovim ejecuta `init.lua` al ar
     ├── vim-options.lua   Opciones básicas: tabulaciones, números de línea, <Space> como leader.
     ├── plugins.lua       Plugins pequeños compartidos.
     └── plugins/          Un fichero por plugin o responsabilidad:
-        ├── catppuccin.lua    Esquema de colores (mocha).
+        ├── gruvbox.lua       Esquema de colores (gruvbox light-soft; :ThemeLight / :ThemeDark).
         ├── lualine.lua       Barra de estado (nombre, rama git…).
         ├── neotree.lua       Árbol de ficheros, con <C-n>.
         ├── telescope.lua     Buscador difuso (ficheros, texto, buffers).
@@ -28,52 +28,51 @@ Esta carpeta **es** tu configuración de Neovim: Neovim ejecuta `init.lua` al ar
 
 Cada lenguaje usa un programa en segundo plano (LSP) que da autocompletado, ir a definición, errores y renombrado. **Mason** los instala y gestiona:
 
-| Lenguaje | Servidor |
-|---|---|
-| Java | jdtls |
-| C / C++ | clangd |
-| Kotlin | kotlin-language-server |
-| C# | omnisharp (necesita .NET instalado) |
-| TypeScript / JavaScript / Node | vtsls |
-| Angular | angularls |
-| JSON | jsonls |
-| HTML | html-lsp |
-| CSS / SCSS | css-lsp |
-| Bash | bashls |
-| Lua | lua_ls |
+| Lenguaje                       | Servidor                            |
+| ------------------------------ | ----------------------------------- |
+| Java                           | jdtls                               |
+| C / C++                        | clangd                              |
+| Kotlin                         | kotlin-language-server              |
+| TypeScript / JavaScript / Node | vtsls                               |
+| Angular                        | angularls                           |
+| JSON                           | jsonls                              |
+| HTML                           | html-lsp                            |
+| CSS / SCSS                     | css-lsp                             |
+| Bash                           | bashls                              |
+| Lua                            | lua_ls                              |
 
-El formateo al guardar lo hace **conform.nvim**, que ejecuta el formateador adecuado por tipo de fichero (prettier, google-java-format, clang-format, ktlint, csharpier, stylua, shfmt). La mayoría se instalan con Mason.
+El formateo al guardar lo hace **conform.nvim**, que ejecuta el formateador adecuado por tipo de fichero (prettier, google-java-format, clang-format, ktlint, stylua, shfmt). La mayoría se instalan con Mason.
 
 ## Comandos útiles
 
 Escribe `:` y el comando:
 
-| Comando | Qué hace |
-|---|---|
-| `:Lazy` | Gestor de plugins (instalar, actualizar, reparar) |
-| `:Mason` | Instalador de servidores y formateadores |
-| `:TSInstall <lenguaje>` | Instala o actualiza un parser de Treesitter |
-| `:Format` | Formatea el fichero actual |
-| `:LspInfo` | Muestra qué servidor está activo en el fichero |
+| Comando                 | Qué hace                                          |
+| ----------------------- | ------------------------------------------------- |
+| `:Lazy`                 | Gestor de plugins (instalar, actualizar, reparar) |
+| `:Mason`                | Instalador de servidores y formateadores          |
+| `:TSInstall <lenguaje>` | Instala o actualiza un parser de Treesitter       |
+| `:Format`               | Formatea el fichero actual                        |
+| `:LspInfo`              | Muestra qué servidor está activo en el fichero    |
 
 ## Atajos
 
 `<leader>` es la tecla **Espacio** (definida en `vim-options.lua`).
 
-| Teclas | Acción |
-|---|---|
-| `<C-n>` | Mostrar u ocultar el árbol de ficheros |
-| `<C-p>` | Buscar ficheros (Telescope) |
-| `<Space>ff` | Buscar ficheros dentro del repo git |
-| `<Space>fg` | Buscar texto en el proyecto |
-| `<Space>fb` | Listar buffers abiertos |
-| `<Space>fm` | Formatear el fichero |
-| `gd` | Ir a la definición |
-| `gr` | Buscar referencias |
-| `<Space>ca` | Acciones de código y correcciones rápidas |
-| `<Space>rn` | Renombrar símbolo |
-| `K` | Ver documentación del elemento bajo el cursor |
-| `[d` / `]d` | Error anterior / siguiente |
+| Teclas      | Acción                                        |
+| ----------- | --------------------------------------------- |
+| `<C-n>`     | Mostrar u ocultar el árbol de ficheros        |
+| `<C-p>`     | Buscar ficheros (Telescope)                   |
+| `<Space>ff` | Buscar ficheros dentro del repo git           |
+| `<Space>fg` | Buscar texto en el proyecto                   |
+| `<Space>fb` | Listar buffers abiertos                       |
+| `<Space>gd` | Ir a la definición                            |
+| `<Space>gr` | Buscar referencias                            |
+| `<Space>gi` | Ir a la implementación                        |
+| `<Space>ca` | Acciones de código y correcciones rápidas     |
+| `<Space>rn` | Renombrar símbolo                             |
+| `K`         | Ver documentación del elemento bajo el cursor |
+| `[d` / `]d` | Error anterior / siguiente                    |
 
 ## Añadir un lenguaje nuevo
 
@@ -87,5 +86,4 @@ Escribe `:` y el comando:
 - **Plugins rotos o desactualizados:** `:Lazy restore` (vuelve a la versión bloqueada) o `:Lazy update` (la última), y reinicia.
 - **Un lenguaje no autocompleta:** abre un fichero de ese tipo, ejecuta `:Mason` y busca el servidor con icono de error. Revisa con `:LspInfo`.
 - **La primera ejecución tarda mucho:** es normal. Mason y Treesitter descargan servidores y parsers al abrir ficheros.
-
-Copia de seguridad de la configuración anterior: `~/.config/nvim.backup-20261128-194220/`.
+- **Cambiar entre tema claro y oscuro:** `:ThemeLight` y `:ThemeDark`.

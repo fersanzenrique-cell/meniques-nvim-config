@@ -30,7 +30,6 @@ return {
 				"clangd",            -- C / C++
 				"jdtls",             -- Java
 				"kotlin_language_server", -- Kotlin
-				"omnisharp",        -- C#
 				"vtsls",             -- TypeScript / JavaScript / Node
 				"angularls",         -- Angular
 				"jsonls",            -- JSON
@@ -38,13 +37,17 @@ return {
 				"cssls",             -- CSS / SCSS
 				"bashls",            -- Bash scripts
 			},
-			automatic_enable = true, -- start a server whenever its filetype opens
+			-- OFF on purpose: with automatic_enable mason-lspconfig turns on
+			-- EVERY Mason-installed package that has an lspconfig entry,
+			-- including formatter packages that also speak LSP (stylua
+			-- started `stylua --lsp` on every Lua buffer). The explicit
+			-- vim.lsp.enable() list below enables exactly the servers we want.
+			automatic_enable = false,
 		},
 	},
 	-- NVIM-LSPCONFIG — the glue that configures LSP servers in nvim.
 	{
 		"neovim/nvim-lspconfig",
-		dependencies = { "williamboman/mason.nvim", "williamboman/mason-lspconfig.nvim" },
 		event = { "BufReadPre", "BufNewFile" },
 		config = function()
 			local lsp = vim.lsp
@@ -62,12 +65,27 @@ return {
 			-- JAVA (jdtls) needs extra flags:
 			-- We launch it through Mason's own launcher script, which takes
 			-- care of all the -jar / -configuration / -add-opens flags.
-			-- See the project's own .project or Maven/Gradle setup for how
-			-- it finds your workspace + JDK automatically.
+			-- --java-executable pins the SYSTEM JDK 25: the launcher defaults
+			-- to $JAVA_HOME (Java 21 here), and the current Eclipse bundles
+			-- refuse to start on anything older than Java 25 (exit code 13).
 			lsp.config("jdtls", {
 				cmd = {
-					"python3", vim.fn.stdpath("data")
+					"python3",
+					vim.fn.stdpath("data")
 						.. "/mason/packages/jdtls/bin/jdtls",
+					"--java-executable=/usr/bin/java",
+				},
+			})
+
+			-- LUA (lua_ls): "vim" is a real global inside Neovim; without
+			-- this the server reports false "Undefined global `vim`" errors
+			-- when editing init.lua / plugin files.
+			lsp.config("lua_ls", {
+				settings = {
+					Lua = {
+						diagnostics = { globals = { "vim" } },
+						workspace = { checkThirdParty = false },
+					},
 				},
 			})
 
@@ -82,13 +100,14 @@ return {
 			})
 
 			-- Enable the servers by name. For most, defaults are enough.
-			-- automatic_enable (above) already turns them on per filetype,
-			-- so this is mostly a safety net.
+			-- This is the only place servers get enabled (automatic_enable
+			-- is off in mason-lspconfig above).
 			for _, server in ipairs({
-				"clangd", "jdtls", "kotlin_language_server", "omnisharp",
+				"clangd", "jdtls", "kotlin_language_server",
 				"vtsls", "angularls", "jsonls", "html", "cssls", "bashls", "lua_ls",
 			}) do
-				-- Skip servers whose binary isn't installed yet (first run).
+				-- SKIP servers whose config is unknown: pcall avoids aborting
+				-- startup if a server name does not exist in nvim-lspconfig.
 				local ok = pcall(lsp.enable, server)
 				if not ok then vim.notify("LSP not ready: " .. server, vim.log.levels.INFO) end
 			end
